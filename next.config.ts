@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Site 100% estático, servido pelo Firebase Hosting (plano Spark). O build gera a pasta out/.
+  output: "export",
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "m.media-amazon.com" }],
-  },
-  // Os posts são lidos do disco; garante que entrem no bundle do servidor (Firebase App Hosting).
-  outputFileTracingIncludes: {
-    "/*": ["./content/posts/**/*"],
+    // Sem servidor não há otimização de imagem; use imagens já no tamanho certo.
+    unoptimized: true,
   },
 };
 

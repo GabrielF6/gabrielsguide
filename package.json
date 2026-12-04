@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "npx serve out",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "deploy": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
@@ -26,6 +27,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "firebase-tools": "^15.38.1",
     "jsdom": "^31.0.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

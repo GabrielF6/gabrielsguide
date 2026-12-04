@@ -58,14 +58,18 @@ Componentes disponíveis no MDX:
 - `src/app/sitemap.ts` e `src/app/robots.ts`
 - JSON-LD: `WebSite` na home, `BlogPosting` + `BreadcrumbList` nos posts ([`src/lib/seo.ts`](src/lib/seo.ts))
 
-## Firebase App Hosting
+## Deploy (Firebase Hosting, plano Spark)
 
-O projeto já está pronto para o App Hosting (detecção automática de Next.js). Configuração em [`apphosting.yaml`](apphosting.yaml).
+O site é exportado como HTML estático (`output: "export"`) para a pasta `out/` e servido pelo Firebase Hosting no site `gabrielsguide` (https://gabrielsguide.web.app). Os valores de produção ficam em [`.env.production`](.env.production).
 
-1. Suba o repositório para o GitHub.
-2. No console do Firebase, projeto **gabrielsguide** → App Hosting → Criar backend → conectar o repositório, branch `main`, diretório raiz `/`.
-   Ou pela CLI: `firebase apphosting:backends:create --project gabrielsguide`.
-3. Depois do primeiro deploy, ajuste `NEXT_PUBLIC_SITE_URL` no `apphosting.yaml` para a URL real (`*.hosted.app` ou domínio próprio).
+```bash
+npx firebase login      # só na primeira vez
+npm run deploy          # build + firebase deploy --only hosting
+```
+
+Para testar localmente como no Firebase: `npm run build && npx firebase emulators:start --only hosting`.
+
+Limitações do export estático: sem API routes, ISR, middleware nem otimização de imagens do Next. Tudo é gerado no build, então um post novo só aparece depois de um novo deploy.
 
 ## Estrutura
 
